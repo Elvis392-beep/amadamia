@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fotos</title>
+  <style>
+    body {
+      margin: 0;
+      background: #ffe4ec;
+      font-family: "Poppins", sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hearts {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .hearts span {
+      position: absolute;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.7;
+      color: #ff5fa2;
+      font-size: 1.5rem;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(100vh); }
+      to { transform: translateY(-10vh); }
+    }
+
+    .carousel-container {
+      width: 85%;
+      max-width: 600px;
+      border-radius: 18px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      overflow: hidden;
+      background: white;
+      text-align: center;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center; /* Centra horizontalmente */
+      justify-content: center; /* Centra verticalmente si es necesario */
+    }
+
+    .carousel {
+      width: 100%;
+      height: 60vh;
+      position: relative;
+    }
+
+    .carousel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    .carousel img.active {
+      opacity: 1;
+    }
+
+    .caption {
+      padding: 10px;
+      color: #d63384;
+      font-weight: 600;
+      font-size: 1.1rem;
+      min-height: 2em;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    .caption.show {
+      opacity: 1;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="hearts" id="hearts"></div>
+
+  <div class="carousel-container">
+    <div class="carousel" id="carousel">
+      <img src="../img/565c3d82-e265-4d9f-848a-6e89c10c67c0.png" class="active" />
+      <img src="../img/f5c16130-6fc7-45b2-ba64-e14f6dd4b2e1.jpg" />
+      <img src="../img/3a3be451-598f-488e-9b45-2a4478b4b3f5.jpg" />
+      <img src="../img/3ea5b873-32e6-4275-9ec0-64c50beb5e5b.jpg" />
+      <img src="../img/5f0e86eb-01a6-46aa-a252-4f336d896bcc.jpg" />
+      <img src="../img/79c43fcb-4d24-4cc5-abbc-67a02da4f7ce.jpg" />
+      <img src="../img/4884d7c0-7f28-4998-a161-0e3a2071e02a.jpg" />
+      <img src="../img/8133f105-3a77-44ad-bcf5-da6f63f6321e.jpg" />
+      <img src="../img/691495b5-f102-4694-846b-bf50b169d07e.jpg" />
+      <img src="../img/05174597-5f18-4e11-ab00-aa1c7c420160.jpg" />
+      <img src="../img/22626707-319b-468a-b346-93d4b7cac9aa.jpg" />
+      <img src="../img/a5ed6bfd-6e2a-4967-814b-a44e090ea935.jpg" />
+      <img src="../img/b53fe232-1ae9-418d-bb8e-2e959606cb0e.jpg" />
+      <img src="../img/d3e9518e-a3be-4b3e-ae8d-a417bb7fcba6.jpg" />
+      <img src="../img/ba6fbbe9-7ad9-4326-beca-4faa1b4a1a9c.jpg" />
+      <img src="../img/bca149ce-295e-4c78-a1cc-202fbeaded2f.jpg" />
+      <img src="../img/c5d1b3bf-962b-4884-958e-2ecb5d8a6e8a.jpg" />
+      <img src="../img/f5c16130-6fc7-45b2-ba64-e14f6dd4b2e1.jpg" />
+      <img src="../img/f40a1f2b-d788-4355-944f-509639d1795f.jpg" />
+      <img src="../img/f82c81c3-033b-48eb-9de9-3d413235dc1b.jpg" />
+      <img src="../img/IMG_3514.PNG" />
+      <img src="../img/22626707-319b-468a-b346-93d4b7cac9aa.jpg" />
+      <img src="../img/9c60ca77-0c5b-408e-ac00-00d6de6cb5f0.jpg" />
+      <img src="../img/64e9ed46-826b-40d9-8bc5-44a2564cbb93.jpg" />
+      <img src="../img/75bed2cf-ee43-41cb-b55e-838a54d49c44.jpg" />
+    </div>
+    <div id="caption" class="caption">Amo tanto esos lindos ojos que me hipnotizan.💖</div>
+  </div>
+
+  <script>
+    // Carrusel con captions
+    const images = document.querySelectorAll(".carousel img");
+    const captionsText = [
+        "A Continuacion mi futura esposa",
+      "Amo tanto esos lindos ojos que me hipnotizan.",
+"Me encanta tu cara hermosa cada día más.",
+"Me apasiona tu sonrisa, ilumina todo a su alrededor.",
+"Adoro cómo se mueve tu cabello cuando el viento lo toca.",
+"Me vuelve loco tu risa dulce y contagiosa.",
+"Me fascina tu manera de mirar cuando estás concentrada.",
+"Amo cómo tus labios dibujan alegría en tu rostro.",
+"Me encanta tu forma de caminar con tanta seguridad.",
+"Adoro cómo tus manos muestran ternura y cuidado.",
+"Me apasiona tu voz cuando me hablas bajito.",
+"Amo tu manera de abrazar, se siente como hogar.",
+"Me encanta cómo luces cuando estás feliz de verdad.",
+"Adoro tu inocencia mezclada con tanta fuerza.",
+"Me fascina tu paciencia y cómo la demuestras conmigo.",
+"Amo cómo me haces sentir especial sin siquiera intentarlo.",
+"Me encanta tu energía que llena cualquier lugar.",
+"Adoro cómo tu risa cambia mi día por completo.",
+"Me apasiona cómo me miras y siento que todo está bien.",
+"Amo cómo tus pequeñas expresiones me hacen sonreír.",
+"Me encanta tu esencia que no se puede copiar.",
+"Adoro tu ternura cuando estás cerca de mí.",
+"Me fascina cómo me acompañas incluso en silencio.",
+"Amo cómo iluminas cualquier habitación solo con tu presencia.",
+"Me encanta todo de ti, cada detalle me enamora más.",
+    ];
+    const captionDiv = document.getElementById("caption");
+    let i = 0;
+
+    setInterval(() => {
+      images[i].classList.remove("active");
+
+      i = (i + 1) % images.length;
+
+      images[i].classList.add("active");
+
+      // Cambiar el texto del caption
+      captionDiv.classList.remove("show");
+      setTimeout(() => {
+        captionDiv.textContent = captionsText[i];
+        captionDiv.classList.add("show");
+      }, 200);
+    }, 5000);
+
+    // Corazones flotantes
+    const hearts = document.getElementById("hearts");
+    function createHeart() {
+      const h = document.createElement("span");
+      h.textContent = "❤";
+      h.style.left = Math.random() * 100 + "%";
+      h.style.animationDuration = 4 + Math.random() * 4 + "s";
+      hearts.appendChild(h);
+      setTimeout(() => h.remove(), 7000);
+    }
+    setInterval(createHeart, 500);
+  </script>
+
+</body>
+</html>

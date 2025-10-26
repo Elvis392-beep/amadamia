@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Razones</title>
+  <style>
+    
+  body {
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(120deg, #ffe4ec, #fff0f6);
+    margin: 0;
+    padding: 0;
+    text-align: center;
+  }
+  h1 {
+    margin-top: 20px;
+    color: #d63384;
+    font-size: 2rem;
+    position: relative;
+  }
+  /* Brillos alrededor del título */
+  h1::after {
+    content: "💖💖💖";
+    position: absolute;
+    top: -10px;
+    right: -30px;
+    font-size: 1.5rem;
+    animation: sparkle 2s infinite linear;
+  }
+  @keyframes sparkle {
+    0%, 100% { opacity: 1; transform: rotate(0deg); }
+    50% { opacity: 0.5; transform: rotate(20deg); }
+  }
+  .container {
+    width: 90%;
+    max-width: 800px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding-bottom: 40px;
+  }
+  .reason {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    font-size: 1.1rem;
+    color: #333;
+    animation: fadeIn 0.5s ease forwards;
+    opacity: 0;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .reason:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  #cartita {
+    position: fixed;
+    bottom: -400px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 400px;
+    background: #fff0f6;
+    color: #d63384;
+    border-radius: 20px;
+    padding: 25px 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    text-align: center;
+    line-height: 1.5;
+    font-size: 1rem;
+    transition: bottom 1s ease, transform 0.5s ease;
+  }
+  #cartita.show {
+    bottom: 50px;
+    transform: translateX(-50%) scale(1.05);
+    animation: bounce 0.5s ease forwards;
+  }
+  @keyframes bounce {
+    0% { transform: translateX(-50%) scale(0.8); }
+    50% { transform: translateX(-50%) scale(1.1); }
+    100% { transform: translateX(-50%) scale(1); }
+  }
+  #cartita h2 {
+    margin-top: 0;
+    color: #d63384;
+  }
+  </style>
+</head>
+<body>
+  <h1>Razones por las que te amo 💗</h1>
+  <div class="container" id="lista"></div>
+
+  <!-- Cartita que aparece al final -->
+  <div id="cartita">
+    <h2>1 razón para irme:</h2>
+    <p>
+      Me iría solo si algún día tú ya no te sientes feliz conmigo,<br>
+      porque tu felicidad está primero que mi ego.<br>
+      No por falta de amor,<br>
+      sino porque te amo demasiado para lastimarte.<br><br>
+      <strong>PERO NO ME IRE NUNCA NUNCAAAAAA</strong>
+    </p>
+  </div>
+
+  <script>
+const razones = [
+  "La forma en que te quedas callada cuando piensas.",
+  "Cómo mueves los labios cuando intentas contener la risa.",
+  "La manera en que acomodas tu cabello sin darte cuenta.",
+  "Tu forma de caminar que marca tu propia presencia.",
+  "Cómo me miras cuando crees que no te estoy viendo.",
+  "La manera en que tu voz cambia cuando estás emocionada.",
+  "Esa forma tuya de decir mi nombre que no la tiene nadie más.",
+  "Tu inocencia combinada con tu fuerza.",
+  "Lo linda que te ves cuando estás concentrada.",
+  "Cómo respiras suave cuando duermes.",
+  "La paz que me da escuchar tu risa bajito.",
+  "El estilo con el que vives tus días.",
+  "El esfuerzo que pones por lo que amas.",
+  "La forma en que te tomas tu tiempo para entenderme.",
+  "Cómo me acompañas aunque estés cansada.",
+  "La forma dulce en que te preocupas por mí.",
+  "Tus ganas de vivir y avanzar.",
+  "La paciencia que demuestras cuando todo se complica.",
+  "La manera en la que me haces sentir que importo.",
+  "Cómo me hablas cuando estoy mal.",
+  "Tu forma de celebrar mis pequeñas victorias.",
+  "Tu mirada cuando estás orgullosa de mí.",
+  "La forma en que me haces sentir admirado.",
+  "Cómo me calmas solo con tocarme la mano.",
+  "Tu sensibilidad que el mundo a veces no entiende.",
+  "Lo linda que te ves cuando estás seria.",
+  "La forma en que te ríes cuando no quieres reír.",
+  "Tu manera de abrazar, como si fuera hogar.",
+  "Cómo mis problemas se hacen pequeños a tu lado.",
+  "La forma en que entiendes mi silencio.",
+  "Tu habilidad para leer mis estados sin preguntarme.",
+  "Cómo sabes cuando necesito espacio.",
+  "Cómo sabes cuando necesito compañía.",
+  "Tu forma de decir 'está bien' cuando todo está mal.",
+  "Tu capacidad de empezar de cero cada día.",
+  "La manera en la que valoras los pequeños detalles.",
+  "Tu amor sin exageraciones, pero real.",
+  "Cómo me haces sentir mejor solo con estar.",
+  "La forma en que me escuchas sin interrumpir.",
+  "Tu manera única de ver la vida.",
+  "La fuerza que muestras cuando no tienes ganas.",
+  "Tu ternura cuando estás vulnerable.",
+  "Lo hermosa que te ves con cosas simples.",
+  "Cómo iluminas una habitación solo llegando.",
+  "Tu forma de construir, no destruir.",
+  "Cómo te emocionas por las cosas pequeñas.",
+  "Tu capacidad de perdonar.",
+  "La forma en que respetas a los demás.",
+  "Tu manera de hacerme sentir elegido.",
+  "Lo suave que se siente tu cariño.",
+  "La forma en que tu risa cambia mi día.",
+  "Tu sinceridad cuando dices lo que sientes.",
+  "Cómo me haces sentir afortunado sin decir nada.",
+  "La forma en que me recuerdas quién soy.",
+  "Tus pequeños enojos que te hacen más humana.",
+  "La manera en que me buscas cuando me alejo.",
+  "Tu forma de hablar de lo que amas.",
+  "La forma en que sueñas sin miedo.",
+  "Cómo te aferras a lo que crees.",
+  "Tu fortaleza emocional.",
+  "La manera en que te haces querer sin intentarlo.",
+  "Tu forma de enseñar sin imponerte.",
+  "La manera en que me vuelves suave.",
+  "Cómo me haces querer ser mejor sin exigírmelo.",
+  "Lo fuerte que late mi corazón cuando te veo.",
+  "Tu forma de hacer que los minutos sean cortos.",
+  "Cómo me miras cuando estoy hablando.",
+  "La manera en la que te acuerdas de cosas pequeñas.",
+  "Tu forma de encontrar belleza donde otros no.",
+  "Cómo haces que el mundo parezca menos complicado.",
+  "Tu olor que se queda en mi mente.",
+  "La manera en que encajas conmigo sin forzar nada.",
+  "Cómo te pones cuando tienes sueño.",
+  "La forma en que te acurrucas cuando tienes frío.",
+  "Tu habilidad para quedarte en mi cabeza todo el día.",
+  "La forma en que me das tranquilidad con pocas palabras.",
+  "Cómo te ves cuando estás emocionada por algo pequeño.",
+  "Lo dulce que te ves cuando estás celosa.",
+  "La forma en que tu alma se nota en tu mirada.",
+  "Tu esencia que no se puede copiar.",
+  "Cómo tu presencia me hace sentir protegido.",
+  "La manera en que me hablas bajito a veces.",
+  "La forma en que me muestras tu amor sin decir mucho.",
+  "Tu capacidad de sanar sin darte cuenta.",
+  "La manera en que confías en mí.",
+  "Lo mágico que se siente tu compañía.",
+  "Cómo haces que yo quiera abrazarte siempre.",
+  "Tu forma de amar sin reservas.",
+  "La forma en que me haces sentir necesitado.",
+  "Tu dulzura cuando estás triste.",
+  "La fuerza con la que enfrentas tus días.",
+  "La forma en que tus emociones son transparentes.",
+  "Lo genuina que eres con lo que sientes.",
+  "Tu capacidad de permanecer.",
+  "La forma en que me miras cuando me extrañas.",
+  "Tu sensibilidad hacia el cariño.",
+  "Cómo me haces sentir orgullo por tenerte.",
+  "Tu forma de pensar que siempre me sorprende.",
+  "La manera en que iluminas mis noches.",
+  "Cómo me regalas calma incluso a distancia.",
+  "Me calmas la mente.",
+  "Me bajas el estrés.",
+  "Me das seguridad.",
+  "Me haces sentir visto.",
+  "Me das ganas de luchar.",
+  "Me acompañas en silencio.",
+  "Te preocupas de verdad.",
+  "Me haces sentir capaz.",
+  "Me das fuerzas.",
+  "Eres delicada.",
+  "Tienes un corazoncito hermoso.",
+  "Me entiendes sin palabras.",
+  "Me abrazas como si me necesitaras.",
+  "Me haces sentir suficiente.",
+  "Eres suave conmigo.",
+  "Eres transparente.",
+  "No finges.",
+  "No te rindes fácil.",
+  "Sientes profundo.",
+  "Me valoras de verdad.",
+  "Eres dulce sin exagerar.",
+  "Me das paz emocional.",
+  "Eres leal a lo que amas.",
+  "Tienes una esencia hermosa.",
+  "Me cuidas con cariño.",
+  "Me tratas bonito.",
+  "Me hablas con respeto.",
+  "Tienes una vibra especial.",
+  "Me das tranquilidad.",
+  "Me escuchas con atención.",
+  "Me das tu tiempo.",
+  "Te esfuerzas por nosotros.",
+  "Me demuestras amor.",
+  "Tienes detalles únicos.",
+  "Me aceptas como soy.",
+  "No intentas cambiarme.",
+  "Me haces sentir querido.",
+  "Me haces falta.",
+  "Me abrazas fuerte.",
+  "Me miras bonito.",
+  "Me dejas ser vulnerable.",
+  "Eres constante.",
+  "No juegas con mis sentimientos.",
+  "Estás cuando te necesito.",
+  "Me das estabilidad.",
+  "Me haces reír incluso triste.",
+  "Me haces sentir especial.",
+  "Me das motivos.",
+  "Me recuerdas mi valor.",
+  "Te preocupas por mi futuro.",
+  "Me ayudas a pensar.",
+  "Me calmas cuando me enojo.",
+  "Sabes cuándo callar.",
+  "Sabes cuándo hablar.",
+  "Me compartes tu mundo.",
+  "Me tomas en serio.",
+  "Me das confianza.",
+  "Me miras como si yo importara.",
+  "Me cuidas el corazón.",
+  "Me das ganas de quedarme.",
+  "Me haces sentir hogar.",
+  "Me gusta tu forma de amar.",
+  "Me gusta tu forma de mirar.",
+  "Me gusta tu esencia.",
+  "Me gusta tu energía.",
+  "Me gustas tú.",
+  "Me haces sentir amado.",
+  "Me haces sentir elegido.",
+  "Me haces sentir necesario.",
+  "Me haces sentir afortunado.",
+  "Me haces sentir feliz.",
+  "Me haces sonreír sin razón.",
+  "Me mejoras los días.",
+  "Me calmas el corazón.",
+  "Me enseñas sin corregirme.",
+  "Me escuchas sin cansarte.",
+  "Me quieres en mis peores días.",
+  "Me abrazas el alma.",
+  "Me cuidas las emociones.",
+  "Me das ganas de futuro.",
+  "Me gusta cómo piensas.",
+  "Me gusta cómo sientes.",
+  "Me gusta cómo amas.",
+  "Me gusta todo de ti.",
+  "Me das paz solo con estar.",
+  "Me motivas a ser mejor.",
+  "Me llenas el alma.",
+  "Me haces falta siempre.",
+  "Me encanta tu ternura.",
+  "Me encanta tu humor.",
+  "Me encanta tu cariño.",
+  "Me encantas entera.",
+  "Me haces sentir completo.",
+  "Me haces sentir seguro.",
+  "Me haces sentir suficiente.",
+  "Me haces sentir valorado.",
+  "Me haces sentir amado sin dudas.",
+  "Me haces sentir que pertenezco.",
+  "Me haces sentir que tengo a alguien.",
+  "Me haces sentir vivo.",
+  "Eres real.",
+  "Eres sincera.",
+  "Eres valiente.",
+  "Eres fuerte.",
+  "Eres constante.",
+  "Eres especial.",
+  "Tienes luz propia.",
+  "Tienes alma bonita.",
+  "Tienes corazón noble.",
+  "Tienes pureza.",
+  "Tienes carácter.",
+  "Tienes sueños.",
+  "Tienes visión.",
+  "Tienes sensibilidad.",
+  "Tienes fe.",
+  "Tienes esperanza.",
+  "Tienes magia.",
+  "Tienes calma.",
+  "Tienes intensidad.",
+  "Sabes amar.",
+  "Sabes cuidar.",
+  "Sabes escuchar.",
+  "Sabes entender.",
+  "Sabes acompañar.",
+  "Sabes permanecer.",
+  "Sabes esperar.",
+  "Sabes apoyar.",
+  "Sabes sonreír.",
+  "Sabes sanar.",
+  "Sabes entregarte.",
+  "Me eliges.",
+  "Me aprecias.",
+  "Me respetas.",
+  "Me acompañas.",
+  "Me proteges.",
+  "Me tranquilizas.",
+  "Me completas.",
+  "Me sostienes.",
+  "Me iluminas.",
+  "Me mejoras.",
+  "Me abrazas el alma.",
+  "Me llenas de amor.",
+  "Me das seguridad.",
+  "Me das calma.",
+  "Me das ternura.",
+  "Me das cariño.",
+  "Me das ganas de vivir.",
+  "Me das dirección.",
+  "Me das sentido.",
+  "Me das hogar.",
+  "Me das risa.",
+  "Me das fuerza.",
+  "Me das paz.",
+  "Me das vida.",
+  "Me das esperanza.",
+  "Me das motivos.",
+  "Me das compañía.",
+  "Me das calor.",
+  "Me das dulzura.",
+  "Me das consuelo.",
+  "Me das equilibrio.",
+  "Me das amor sano.",
+  "Me das tranquilidad.",
+"Me das confianza.",
+"Me das libertad.",
+"Me das estabilidad.",
+"Me das razones.",
+"Me das futuro.",
+"Me das alegría.",
+"Me das silencio bonito.",
+"Me das abrazos que curan.",
+"Me das amor real.",
+"Me das momentos únicos.",
+"Me das señales de que vale la pena.",
+"Me das paz mental.",
+"Me das seguridad emocional.",
+"Me das compañía profunda.",
+"Me das ganas de quedarme.",
+"Me das ganas de construir.",
+"Me das ganas de creer en el amor.",
+"Me haces sentir importante.",
+"Me haces sentir amado sin miedo.",
+"Me haces sentir entendido.",
+"Me haces sentir visto.",
+"Me haces sentir escuchado.",
+"Me haces sentir acompañado.",
+"Me haces sentir feliz de vivir.",
+"Me haces sentir protegido.",
+"Me haces sentir cuidado.",
+"Me haces sentir en casa.",
+"Me haces sentir paz.",
+"Me haces sentir amor.",
+"Me haces sentir futuro.",
+"Me haces sentir destino.",
+"Me haces sentir suerte.",
+"Me haces sentir belleza.",
+"Me haces sentir gratitud.",
+"Me haces sentir magia.",
+"Me haces sentir que no quiero a nadie más.",
+"Me haces sentir que tú eres la indicada.",
+];
+
+    const cont = document.getElementById("lista");
+    razones.forEach((r, i) => {
+      const div = document.createElement("div");
+      div.className = "reason";
+      div.style.animationDelay = (i * 0.05) + "s";
+      div.textContent = `${i+1}. ${r}`;
+      cont.appendChild(div);
+    });
+
+    // Detectar cuando llega al final de la página
+    window.addEventListener('scroll', function() {
+      const scrollTop = window.scrollY;
+      const windowHeight = window.innerHeight;
+      const fullHeight = document.body.scrollHeight;
+
+      if(scrollTop + windowHeight >= fullHeight - 5){
+        document.getElementById('cartita').classList.add('show');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Para Ayleen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: "Poppins", sans-serif;
+    overflow: hidden;
+  }
+
+  body {
+    color: white;
+    text-align: center;
+    padding: 20px;
+    background: #0d0d0d;
+    position: relative;
+  }
+
+  main {
+    position: relative;
+    z-index: 2;
+    margin-top: 80px;
+    display: none; /* Oculto hasta que termine la animación */
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    text-shadow: 0 0 20px #ff69b4, 0 0 40px #ff1493;
+  }
+
+  a.button {
+    display: block;
+    background: #e91e63;
+    color: white;
+    text-decoration: none;
+    padding: 14px 20px;
+    margin: 15px auto;
+    width: 250px;
+    border-radius: 10px;
+    transition: 0.3s;
+    box-shadow: 0 0 15px #ff69b4;
+  }
+
+  a.button:hover {
+    background: #ff4f8b;
+    box-shadow: 0 0 30px #ff69b4, 0 0 50px #ff1493;
+  }
+
+  canvas#bgCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Bienvenida */
+  #bienvenida {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #0d0d0d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    overflow: hidden;
+  }
+
+  #bienvenida h2 {
+    color: #ff69b4;
+    font-size: 3rem;
+    opacity: 0;
+    transform: translateY(-50px);
+    animation: entrar 0.8s forwards;
+  }
+
+  @keyframes entrar {
+    0% { opacity: 0; transform: translateY(-50px); }
+    50% { opacity: 1; transform: translateY(10px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes salir {
+    0% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-50px); }
+  }
+</style>
+</head>
+<body>
+<canvas id="bgCanvas"></canvas>
+
+<!-- Bienvenida animada -->
+<div id="bienvenida">
+  <h2>Bienvenida amada mía 💗</h2>
+</div>
+
+<main>
+  <h1>I LOVE YOU 💗</h1>
+  <a href="pg/razones.html" class="button">💗 Ver Razones por la cual te amo tanto</a>
+  <a href="pg/fotos.html" class="button">📷 Mi futura esposa</a>
+  <a href="pg/carta.html" class="button">✍️ Una Carta Para Ti</a>
+</main>
+
+<script>
+  const canvas = document.getElementById("bgCanvas");
+  const ctx = canvas.getContext("2d");
+  let width = canvas.width = window.innerWidth;
+  let height = canvas.height = window.innerHeight;
+
+  const particles = [];
+  const colors = ['#ff69b4', '#ff1493', '#ff85c0', '#ff00ff', '#ff6fff'];
+
+  function random(min, max) { return Math.random() * (max - min) + min; }
+
+  class Particle {
+    constructor() { this.reset(); }
+    reset() {
+      this.x = random(0, width);
+      this.y = random(0, height);
+      this.vx = random(-0.5, 0.5);
+      this.vy = random(-0.5, 0.5);
+      this.size = random(2, 8);
+      this.color = colors[Math.floor(random(0, colors.length))];
+    }
+    draw() { ctx.beginPath(); ctx.arc(this.x,this.y,this.size,0,Math.PI*2); ctx.fillStyle=this.color; ctx.fill(); }
+    update() { this.x+=this.vx; this.y+=this.vy; if(this.x<0||this.x>width||this.y<0||this.y>height) this.reset(); }
+  }
+
+  for (let i = 0; i < 120; i++) { particles.push(new Particle()); }
+
+  function animate() {
+    ctx.clearRect(0,0,width,height);
+    const gradient = ctx.createLinearGradient(0,0,width,height);
+    gradient.addColorStop(0, `hsl(${Date.now()/50 % 360},70%,10%)`);
+    gradient.addColorStop(1, `hsl(${(Date.now()/50 + 180) % 360},70%,20%)`);
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0,0,width,height);
+    particles.forEach(p => { p.update(); p.draw(); });
+    requestAnimationFrame(animate);
+  }
+  animate();
+  window.addEventListener('resize',()=>{ width=canvas.width=window.innerWidth; height=canvas.height=window.innerHeight; });
+
+  // Animación bienvenida
+  const bienvenida = document.getElementById("bienvenida");
+  const bienh2 = bienvenida.querySelector("h2");
+  setTimeout(() => {
+    bienh2.style.animation = "salir 0.8s forwards";
+    setTimeout(() => {
+      bienvenida.style.display = "none";
+      document.querySelector("main").style.display = "block";
+      document.body.style.overflow = "auto";
+    }, 800);
+  }, 2500); // Mantiene el mensaje 2 segundos antes de desaparecer
+</script>
+</body>
+</html>
